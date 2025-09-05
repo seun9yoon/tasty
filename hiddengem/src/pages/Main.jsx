@@ -13,6 +13,8 @@ export function Main() {
     const [isModal, setIsModal] = useState(true)
     const [elId, setElId] = useState(null)
 
+    const URL = import.meta.env.VITE_API_URL;
+
     useEffect(() => {
         if(hiden.length === 0) return;
         navigator.geolocation.getCurrentPosition((position) => {
@@ -27,7 +29,7 @@ export function Main() {
     useEffect(() => {
         async function fe() {
             try{
-                const res = await fetch('http://localhost:3000/places')
+                const res = await fetch(`${URL}/places`)
                 if (!res.ok) {
                     throw new Error(`${res.status} 잘못된 경로입니다.`);
                 }
@@ -48,7 +50,7 @@ export function Main() {
     useEffect(() => {
         async function favorite2() {
             try{
-                const res = await fetch('http://localhost:3000/users/places')
+                const res = await fetch(`${URL}/users/places`)
                 if (!res.ok) {
                     throw new Error(`${res.status} 잘못된 경로입니다.`);
                 }
@@ -65,13 +67,13 @@ export function Main() {
 
     async function fav(place) {
         try{
-            await fetch('http://localhost:3000/users/places',{
+            await fetch(`${URL}/users/places`,{
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ place })
             })
 
-            const res = await fetch('http://localhost:3000/users/places');
+            const res = await fetch(`${URL}/users/places`);
             const data = await res.json();
             setFavorite(data.places);
         }catch(error){
@@ -81,11 +83,11 @@ export function Main() {
 
     async function undo(placeId) {
         try{
-            await fetch(`http://localhost:3000/users/places/${placeId}`,{
+            await fetch(`${URL}/users/places/${placeId}`,{
                 method: 'DELETE',
             })
 
-            const res = await fetch('http://localhost:3000/users/places');
+            const res = await fetch(`${URL}/users/places`);
             const data = await res.json();
             setFavorite(data.places);
         }catch(error){
